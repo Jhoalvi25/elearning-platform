@@ -131,7 +131,7 @@ function AnnouncementsList({ course }) {
       )}
       <div className={`space-y-4 ${isPlaceholderData ? 'opacity-60' : ''}`}>
         {data?.data.map((a) => (
-          <article key={a.id} id={`announcement-${a.id}`} className={`scroll-mt-6 rounded-xl bg-white p-5 shadow-sm ${hash === `#announcement-${a.id}` ? 'ring-2 ring-indigo-400' : 'ring-1 ring-slate-200'}`}>
+          <article key={a.id} id={`announcement-${a.id}`} className={`scroll-mt-6 rounded-2xl bg-surface p-5 ${hash === `#announcement-${a.id}` ? 'ring-2 ring-indigo-400' : 'ring-1 ring-slate-200'}`}>
             <div className="mb-3 flex items-start justify-between gap-4">
               <AuthorLine author={a.author} date={a.createdAt} editedAt={a.updatedAt !== a.createdAt ? a.updatedAt : null} />
               {canManage && (

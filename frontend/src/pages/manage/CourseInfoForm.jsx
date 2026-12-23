@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { useNavigate } from 'react-router';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { BookOpen, ImageUp, Save, Trash2 } from 'lucide-react';
+import { ImageUp, Save, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { categoriesApi, coursesApi } from '../../api/courses';
 import { usersApi } from '../../api/users';
@@ -11,6 +11,7 @@ import useConfirm from '../../hooks/useConfirm';
 import { useInvalidateCourse } from '../../hooks/useCourseQueries';
 import { COURSE_STATUS, fullName } from '../../lib/format';
 import Card from '../../components/ui/Card';
+import CourseCover from '../../components/CourseCover';
 import Input, { Textarea } from '../../components/ui/Input';
 import Select from '../../components/ui/Select';
 import Button from '../../components/ui/Button';
@@ -61,15 +62,7 @@ function ThumbnailCard({ course }) {
   return (
     <Card title="Portada" description="Se muestra en el catálogo. Recomendado: 1280×720, máx. 2 MB.">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-        <div className="aspect-video w-full overflow-hidden rounded-lg bg-gradient-to-br from-indigo-500 to-violet-500 sm:w-64">
-          {course.thumbnailUrl ? (
-            <img src={course.thumbnailUrl} alt="" className="size-full object-cover" />
-          ) : (
-            <div className="flex size-full items-center justify-center">
-              <BookOpen className="size-10 text-white/70" />
-            </div>
-          )}
-        </div>
+        <CourseCover course={course} className="aspect-video w-full rounded-lg sm:w-64" />
         <input ref={inputRef} type="file" accept={IMAGE_TYPES.join(',')} className="hidden" onChange={onFile} />
         <Button variant="secondary" icon={ImageUp} loading={upload.isPending} onClick={() => inputRef.current.click()}>
           {course.thumbnailUrl ? 'Cambiar portada' : 'Subir portada'}

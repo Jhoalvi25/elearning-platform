@@ -1,7 +1,8 @@
 import { Link } from 'react-router';
-import { BookOpen, Users } from 'lucide-react';
+import { Users } from 'lucide-react';
 import { COURSE_STATUS, fullName } from '../lib/format';
 import Badge from './ui/Badge';
+import CourseCover from './CourseCover';
 import ProgressBar from './ui/ProgressBar';
 
 /**
@@ -14,17 +15,9 @@ export default function CourseCard({ course, to, showStatus = false, showStudent
   return (
     <Link
       to={to}
-      className="group flex flex-col overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200 transition hover:shadow-md hover:ring-indigo-200 focus-visible:outline-2 focus-visible:outline-indigo-600"
+      className="group flex flex-col overflow-hidden rounded-2xl bg-surface ring-1 ring-slate-200 transition hover:shadow-md hover:ring-indigo-200 focus-visible:outline-2 focus-visible:outline-indigo-600"
     >
-      <div className="aspect-[16/7] bg-gradient-to-br from-indigo-500 to-violet-500">
-        {course.thumbnailUrl ? (
-          <img src={course.thumbnailUrl} alt="" className="size-full object-cover" />
-        ) : (
-          <div className="flex size-full items-center justify-center">
-            <BookOpen className="size-10 text-white/70" />
-          </div>
-        )}
-      </div>
+      <CourseCover course={course} className="aspect-[16/7]" />
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex items-start justify-between gap-2">
           <h3 className="font-semibold leading-snug text-slate-900 group-hover:text-indigo-700">{course.title}</h3>

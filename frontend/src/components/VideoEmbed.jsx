@@ -21,7 +21,7 @@ export default function VideoEmbed({ url, title }) {
 
   if (embed) {
     return (
-      <div className="aspect-video overflow-hidden rounded-xl bg-black shadow-sm">
+      <div className="aspect-video overflow-hidden rounded-2xl bg-black">
         <iframe
           src={embed}
           title={title}
@@ -40,7 +40,7 @@ export default function VideoEmbed({ url, title }) {
       href={url}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-4 text-sm font-medium text-white hover:bg-slate-800"
+      className="flex items-center gap-2 rounded-2xl bg-ink px-5 py-4 text-sm font-medium text-white hover:bg-ink/90"
     >
       <ExternalLink className="size-4" /> Ver el video en una pestaña nueva
     </a>

@@ -2,9 +2,9 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { Toaster } from 'sonner';
 import AuthProvider from './context/AuthProvider';
 import ConfirmProvider from './context/ConfirmProvider';
+import ThemedToaster from './components/ThemedToaster';
 import App from './App';
 import './index.css';
 
@@ -27,7 +27,7 @@ createRoot(document.getElementById('root')).render(
           <ConfirmProvider>
             <App />
           </ConfirmProvider>
-          <Toaster richColors position="top-right" />
+          <ThemedToaster />
         </AuthProvider>
       </BrowserRouter>
     </QueryClientProvider>

@@ -129,8 +129,8 @@ export default function QuestionFormModal({ open, onClose, activityId, question 
                     onChange={(e) => setOption(i, e.target.value)}
                     placeholder={`Opción ${i + 1}`}
                     aria-label={`Texto de la opción ${i + 1}`}
-                    className={`block w-full rounded-lg border-0 px-3 py-2 text-sm shadow-sm ring-1 ring-inset focus:ring-2 focus:ring-inset focus:ring-indigo-600 ${
-                      s.correctIndex === i ? 'bg-green-50 ring-green-300' : 'ring-slate-300'
+                    className={`block w-full rounded-lg border-0 px-3 py-2 text-sm text-slate-900 ring-1 ring-inset focus:ring-2 focus:ring-inset focus:ring-indigo-500 ${
+                      s.correctIndex === i ? 'bg-green-50 ring-green-300' : 'bg-surface ring-slate-200'
                     }`}
                   />
                   <button

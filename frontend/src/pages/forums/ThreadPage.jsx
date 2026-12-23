@@ -136,7 +136,7 @@ function ThreadView({ thread }) {
 
   return (
     <div className="space-y-6">
-      <article className="rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+      <article className="rounded-2xl bg-surface p-6 ring-1 ring-slate-200">
         {editing ? (
           <ThreadEditor thread={thread} onDone={() => setEditing(false)} />
         ) : (
@@ -210,7 +210,7 @@ function ThreadView({ thread }) {
       </section>
 
       {p.canReply ? (
-        <section className="rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+        <section className="rounded-2xl bg-surface p-5 ring-1 ring-slate-200">
           <h3 className="mb-3 text-sm font-semibold text-slate-900">Tu respuesta</h3>
           <ReplyForm placeholder="Escribe tu respuesta…" onSubmit={(content) => actions.reply(content, null)} />
           {closedReason && <p className="mt-2 text-xs text-amber-700">{closedReason} Como docente puedes seguir respondiendo.</p>}

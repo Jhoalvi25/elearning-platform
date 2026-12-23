@@ -7,7 +7,7 @@ export default function ProgressBar({ value = 0, label }) {
         <span className="font-medium text-slate-700">{Math.round(pct)}%</span>
       </div>
       <div
-        className="h-2 overflow-hidden rounded-full bg-slate-100"
+        className="h-1.5 overflow-hidden rounded-full bg-slate-100"
         role="progressbar"
         aria-valuenow={Math.round(pct)}
         aria-valuemin={0}

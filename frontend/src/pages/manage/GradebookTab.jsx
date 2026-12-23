@@ -103,7 +103,7 @@ export default function GradebookTab({ course }) {
               <tbody className="divide-y divide-slate-100">
                 {book.students.map((s) => (
                   <tr key={s.student.id} className="hover:bg-slate-50">
-                    <td className="sticky left-0 bg-white px-4 py-3">
+                    <td className="sticky left-0 bg-surface px-4 py-3">
                       <p className="whitespace-nowrap font-medium text-slate-900">{fullName(s.student)}</p>
                       <p className="text-xs text-slate-500">Progreso {Math.round(s.progress)}%</p>
                     </td>

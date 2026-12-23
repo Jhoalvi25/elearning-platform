@@ -8,6 +8,7 @@ import useConfirm from '../../hooks/useConfirm';
 import { useCourse, useCourseUnits, useInvalidateCourse } from '../../hooks/useCourseQueries';
 import { COURSE_STATUS, flattenLessons, formatDay, formatDuration, fullName } from '../../lib/format';
 import Markdown from '../../components/Markdown';
+import CourseCover from '../../components/CourseCover';
 import Syllabus from '../../components/Syllabus';
 import Card from '../../components/ui/Card';
 import Badge from '../../components/ui/Badge';
@@ -128,16 +129,8 @@ export default function CourseDetailPage() {
 
         {/* Panel de acción */}
         <aside className="lg:sticky lg:top-8 lg:self-start">
-          <div className="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
-            <div className="aspect-video bg-gradient-to-br from-indigo-500 to-violet-500">
-              {course.thumbnailUrl ? (
-                <img src={course.thumbnailUrl} alt="" className="size-full object-cover" />
-              ) : (
-                <div className="flex size-full items-center justify-center">
-                  <BookOpen className="size-12 text-white/70" />
-                </div>
-              )}
-            </div>
+          <div className="overflow-hidden rounded-2xl bg-surface ring-1 ring-slate-200">
+            <CourseCover course={course} iconClassName="size-14" />
             <div className="space-y-4 p-5">
               {access.canManage && (
                 <>

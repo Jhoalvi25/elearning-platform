@@ -7,11 +7,12 @@ import { ROLE_LABELS, fullName } from '../lib/format';
 import Logo from '../components/Logo';
 import Avatar from '../components/ui/Avatar';
 import Spinner from '../components/ui/Spinner';
+import ThemeToggle from '../components/ThemeToggle';
 
 function Sidebar({ onNavigate }) {
   const { role } = useAuth();
   return (
-    <nav className="flex flex-1 flex-col gap-1 px-3" aria-label="Principal">
+    <nav className="flex flex-1 flex-col gap-0.5 px-3" aria-label="Principal">
       {NAVIGATION[role]?.map(({ to, label, icon: Icon, end }) => (
         <NavLink
           key={to}
@@ -19,13 +20,19 @@ function Sidebar({ onNavigate }) {
           end={end}
           onClick={onNavigate}
           className={({ isActive }) =>
-            `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition ${
-              isActive ? 'bg-indigo-50 text-indigo-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+            `group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition ${
+              isActive
+                ? 'bg-surface text-slate-900 ring-1 ring-slate-200'
+                : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900'
             }`
           }
         >
-          <Icon className="size-5 shrink-0" />
-          {label}
+          {({ isActive }) => (
+            <>
+              <Icon className={`size-[18px] shrink-0 ${isActive ? 'text-indigo-600' : 'text-slate-400 group-hover:text-slate-600'}`} />
+              {label}
+            </>
+          )}
         </NavLink>
       ))}
     </nav>
@@ -35,7 +42,7 @@ function Sidebar({ onNavigate }) {
 function UserBox() {
   const { user, role, logout } = useAuth();
   return (
-    <div className="flex items-center gap-3 border-t border-slate-200 p-4">
+    <div className="flex items-center gap-3 rounded-xl p-2 transition hover:bg-slate-100">
       <Avatar user={user} size="sm" />
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-medium text-slate-900">{fullName(user)}</p>
@@ -58,24 +65,33 @@ export default function AppLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const panel = (
-    <div className="flex h-full flex-col bg-white">
-      <div className="flex h-16 items-center px-6">
+    <div className="flex h-full flex-col bg-slate-50">
+      <div className="flex h-16 items-center px-5">
         <Logo />
       </div>
+      <p className="px-6 pt-2 pb-2 text-xs font-medium uppercase tracking-wider text-slate-400">Menú</p>
       <Sidebar onNavigate={() => setMobileOpen(false)} />
-      <UserBox />
+      <div className="space-y-3 p-3">
+        <div className="flex items-center justify-between px-3">
+          <span className="text-xs font-medium text-slate-500">Apariencia</span>
+          <ThemeToggle />
+        </div>
+        <div className="border-t border-slate-200 pt-3">
+          <UserBox />
+        </div>
+      </div>
     </div>
   );
 
   return (
     <div className="min-h-screen">
       {/* Escritorio */}
-      <aside className="fixed inset-y-0 left-0 hidden w-64 border-r border-slate-200 lg:block">{panel}</aside>
+      <aside className="fixed inset-y-0 left-0 hidden w-64 border-r border-slate-200/70 lg:block">{panel}</aside>
 
       {/* Móvil */}
       {mobileOpen && (
         <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true">
-          <div className="absolute inset-0 bg-slate-900/40" onClick={() => setMobileOpen(false)} />
+          <div className="absolute inset-0 bg-black/40" onClick={() => setMobileOpen(false)} />
           <aside className="absolute inset-y-0 left-0 w-72 shadow-xl">
             <button
               type="button"
@@ -91,7 +107,7 @@ export default function AppLayout() {
       )}
 
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200 bg-white/80 px-4 backdrop-blur lg:hidden">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-slate-200 bg-surface/80 px-4 backdrop-blur lg:hidden">
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
@@ -103,7 +119,7 @@ export default function AppLayout() {
           <Logo />
         </header>
 
-        <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+        <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
           <Suspense fallback={<Spinner className="py-24" />}>
             <Outlet />
           </Suspense>

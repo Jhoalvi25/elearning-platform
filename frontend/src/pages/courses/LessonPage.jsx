@@ -75,7 +75,7 @@ export default function LessonPage() {
         <button
           type="button"
           onClick={() => setShowSyllabus((v) => !v)}
-          className="mb-3 flex w-full items-center gap-2 rounded-lg bg-white px-3 py-2 text-sm font-medium text-slate-700 ring-1 ring-slate-200 lg:hidden"
+          className="mb-3 flex w-full items-center gap-2 rounded-lg bg-surface px-3 py-2 text-sm font-medium text-slate-700 ring-1 ring-slate-200 lg:hidden"
         >
           <ListTree className="size-4" /> {showSyllabus ? 'Ocultar temario' : 'Ver temario'}
         </button>
@@ -117,7 +117,7 @@ export default function LessonPage() {
         <div className="mt-6 space-y-6">
           <VideoEmbed url={l.videoUrl} title={l.title} />
           {l.content ? (
-            <div className="rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
+            <div className="rounded-2xl bg-surface p-6 ring-1 ring-slate-200">
               <Markdown>{l.content}</Markdown>
             </div>
           ) : (

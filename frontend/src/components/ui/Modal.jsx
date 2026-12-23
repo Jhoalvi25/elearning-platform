@@ -24,11 +24,11 @@ export default function Modal({ open, onClose, title, description, children, foo
         onClose();
       }}
       onClick={(e) => e.target === ref.current && onClose()} // clic fuera
-      className={`w-[calc(100%-2rem)] ${SIZES[size]} m-auto rounded-xl bg-white p-0 shadow-xl backdrop:bg-slate-900/40`}
+      className={`w-[calc(100%-2rem)] ${SIZES[size]} m-auto rounded-2xl border border-slate-200 bg-surface p-0 text-slate-800 shadow-2xl shadow-black/10 backdrop:bg-black/40 backdrop:backdrop-blur-[2px]`}
     >
       {open && (
         <div className="flex max-h-[85vh] flex-col">
-          <header className="flex items-start justify-between gap-4 border-b border-slate-100 px-6 py-4">
+          <header className="flex items-start justify-between gap-4 px-6 pt-5 pb-2">
             <div>
               <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
               {description && <p className="mt-0.5 text-sm text-slate-500">{description}</p>}
@@ -39,7 +39,7 @@ export default function Modal({ open, onClose, title, description, children, foo
             </button>
           </header>
           <div className="overflow-y-auto px-6 py-5">{children}</div>
-          {footer && <footer className="flex justify-end gap-2 border-t border-slate-100 px-6 py-4">{footer}</footer>}
+          {footer && <footer className="flex justify-end gap-2 border-t border-slate-200 bg-slate-50 px-6 py-3.5">{footer}</footer>}
         </div>
       )}
     </dialog>

@@ -90,7 +90,7 @@ export default function QuestionsEditor({ activity, locked }) {
       ) : (
         <ol className="space-y-3">
           {questions.map((q, i) => (
-            <li key={q.id} className="rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+            <li key={q.id} className="rounded-2xl bg-surface p-5 ring-1 ring-slate-200">
               <div className="flex items-start gap-3">
                 <span className="text-sm font-semibold text-slate-400">{i + 1}.</span>
                 <div className="min-w-0 flex-1">

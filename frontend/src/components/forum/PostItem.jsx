@@ -20,7 +20,7 @@ export default function PostItem({ post, depth = 0, actions, highlightId, parent
       <article
         id={`post-${post.id}`}
         className={`scroll-mt-6 rounded-xl p-4 ring-1 transition ${
-          post.isDeleted ? 'bg-slate-50 ring-slate-200' : highlighted ? 'bg-indigo-50/50 ring-2 ring-indigo-300' : 'bg-white shadow-sm ring-slate-200'
+          post.isDeleted ? 'bg-slate-50 ring-slate-200' : highlighted ? 'bg-indigo-50/50 ring-2 ring-indigo-300' : 'bg-surface ring-slate-200'
         }`}
       >
         {post.isDeleted ? (

@@ -8,7 +8,7 @@ export default function Avatar({ user, size = 'md', className = '' }) {
     return <img src={user.avatarUrl} alt="" className={`${classes} object-cover`} />;
   }
   return (
-    <span className={`${classes} inline-flex items-center justify-center bg-indigo-100 font-semibold text-indigo-700`}>
+    <span className={`${classes} inline-flex items-center justify-center bg-indigo-100 font-medium text-indigo-700`}>
       {initials(user)}
     </span>
   );

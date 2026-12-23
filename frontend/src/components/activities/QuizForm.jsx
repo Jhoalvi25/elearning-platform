@@ -38,7 +38,7 @@ function QuestionInput({ question: q, value, onChange }) {
     );
   }
   const common =
-    'block w-full rounded-lg border-0 px-3 py-2 text-sm text-slate-900 shadow-sm ring-1 ring-inset ring-slate-300 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600';
+    'block w-full rounded-lg border-0 px-3 py-2 text-sm bg-surface text-slate-900 ring-1 ring-inset ring-slate-200 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-indigo-500';
   return q.type === 'essay' ? (
     <textarea rows={5} aria-label="Tu respuesta" className={common} value={value ?? ''} onChange={(e) => onChange(e.target.value)} placeholder="Escribe tu respuesta…" />
   ) : (
@@ -69,7 +69,7 @@ export default function QuizForm({ questions, submitting, onSubmit }) {
     <form onSubmit={handleSubmit} className="space-y-4">
       <ol className="space-y-4">
         {questions.map((q, i) => (
-          <li key={q.id} className="rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200">
+          <li key={q.id} className="rounded-2xl bg-surface p-5 ring-1 ring-slate-200">
             <div className="mb-3 flex items-start justify-between gap-4">
               <p className="whitespace-pre-wrap text-sm font-medium text-slate-900">
                 <span className="mr-1 text-slate-400">{i + 1}.</span> {q.statement}
@@ -80,7 +80,7 @@ export default function QuizForm({ questions, submitting, onSubmit }) {
           </li>
         ))}
       </ol>
-      <div className="sticky bottom-0 flex items-center justify-between gap-4 rounded-xl bg-white/95 p-4 shadow-sm ring-1 ring-slate-200 backdrop-blur">
+      <div className="sticky bottom-0 flex items-center justify-between gap-4 rounded-2xl bg-surface/95 p-4 ring-1 ring-slate-200 backdrop-blur">
         <span className="text-sm text-slate-600">
           {answeredCount} de {questions.length} respondidas
         </span>
