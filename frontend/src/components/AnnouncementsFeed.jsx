@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { Megaphone } from 'lucide-react';
 import { announcementsApi } from '../api/announcements';
-import { fullName, timeAgo } from '../lib/format';
+import { fullName, stripMarkdown, timeAgo } from '../lib/format';
 import Card from './ui/Card';
 import Spinner from './ui/Spinner';
 import EmptyState from './ui/EmptyState';
@@ -39,7 +39,7 @@ export default function AnnouncementsFeed({ limit = 5 }) {
                   {timeAgo(a.createdAt)}
                 </p>
                 <p className="mt-0.5 text-sm font-medium text-slate-900">{a.title}</p>
-                <p className="mt-0.5 line-clamp-2 text-sm text-slate-600">{a.content}</p>
+                <p className="mt-0.5 line-clamp-2 text-sm text-slate-600">{stripMarkdown(a.content)}</p>
               </div>
               </Link>
             </li>

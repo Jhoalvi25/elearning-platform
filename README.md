@@ -47,6 +47,17 @@ Los crea el seeder. La contraseña de todos es `Password123!`. Cámbiala en cual
 | Docente | docente@elearning.com |
 | Estudiante | estudiante@elearning.com |
 
+`npm run db:seed` también carga datos de demostración para presentaciones (seeder `20261222000003-demo-showcase`, contenido en `backend/src/demo-data/showcase.js`):
+
+- **Usuarios:** 4 docentes más (por ejemplo `andres.morales@elearning.com` o `sofia.ramirez@elearning.com`) y 24 estudiantes (`nombre.apellido@elearning.com`, 2 de ellos desactivados).
+- **Contenido:** 10 cursos de 6 categorías (uno en borrador y uno archivado), con clases, cuestionarios, tareas, entregas, notas con comentarios, foros y anuncios.
+- **Fechas relativas al día de carga:** hay cursos en marcha, entregas vencidas y calificadas, y otras por vencer. Para volver a generarlos con fechas actuales:
+
+```bash
+npx sequelize-cli db:seed:undo --seed 20261222000003-demo-showcase.js
+npx sequelize-cli db:seed --seed 20261222000003-demo-showcase.js
+```
+
 ## Seguridad
 
 - Los archivos `.env` no se suben al repositorio; usa los `.env.example` como plantilla.

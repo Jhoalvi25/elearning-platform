@@ -60,3 +60,15 @@ export const flattenLessons = (units = []) =>
 
 // "2027-01-10" -> fecha local sin desfase de zona horaria
 export const formatDay = (value) => (value ? formatDate(`${value}T12:00:00`) : '—');
+
+// Texto plano a partir de Markdown, para vistas previas de una o dos líneas
+export const stripMarkdown = (md = '') =>
+  md
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/^\s{0,3}(#{1,6}|>|[-*+]|\d+\.)\s+/gm, '')
+    .replace(/(\*\*|__|~~|`)(?=\S)(.+?)(?<=\S)\1/g, '$2')
+    .replace(/(^|[^\w*])([*_])(?=\S)(.+?)(?<=\S)\2(?!\w)/g, '$1$3')
+    .replace(/\s+/g, ' ')
+    .trim();
